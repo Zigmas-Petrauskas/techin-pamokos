@@ -7,10 +7,19 @@ services:
     container_name: pets-medicare-postgres
     restart: unless-stopped
 
+    # Nustatome PostgreSQL serverio laiko juostą
+    command: ["postgres", "-c", "timezone=Europe/Vilnius"]
+
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+      # Nustatome konteinerio laiko juostą
+      TZ: Europe/Vilnius
+
+      # Nustatome numatytąją libpq klientų laiko juostą
+      PGTZ: Europe/Vilnius
 
     ports:
       - "127.0.0.1:${POSTGRES_PORT}:5432"
