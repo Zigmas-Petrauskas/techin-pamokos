@@ -1,58 +1,33 @@
-# Duomenų bazės migracijos
+# Duomenų bazė
 
-## Paskirtis
+Naudojama PostgreSQL 16 duomenų bazė, paleidžiama
+naudojant Docker.
 
-Duomenų bazės migracijos skirtos automatizuotam PostgreSQL duomenų bazės struktūros kūrimui ir atnaujinimui.
+## Katalogų struktūra
 
-Migracijos leidžia atkurti vienodą duomenų bazės struktūrą skirtingose kūrimo aplinkose.
+- `migrations/` – SQL migracijų failai.
+- `seeds/` – pradinių duomenų failai.
+- `migrate.js` – automatinis migracijų vykdymas.
 
-## Katalogų ir failų paskirtis
+## Migracijos
 
-| Katalogas arba failas | Paskirtis                                 |
-| --------------------- | ----------------------------------------- |
-| `migrations/`         | SQL migracijų failai                      |
-| `seeds/`              | Pradinių duomenų sukūrimo failai          |
-| `migrate.js`          | Automatinis migracijų vykdymo mechanizmas |
-| `README.md`           | Duomenų bazės dokumentacija               |
-
-## Migracijų sąrašas
-
-| Numeris | Failas                        | Paskirtis                        |
-| ------- | ----------------------------- | -------------------------------- |
-| 001     | `001_create_users.sql`        | Vartotojų lentelės sukūrimas     |
-| 002     | `002_create_appointments.sql` | Gyvūnų vizitų lentelės sukūrimas |
-
-## Pradinių duomenų failai (Seeds)
-
-| Failas                | Paskirtis                                     |
-| --------------------- | --------------------------------------------- |
-| `001_create_admin.js` | Pradinės administratoriaus paskyros sukūrimas |
-
-## Migracijų vykdymo principas
-
-1. Prisijungiama prie PostgreSQL duomenų bazės.
-2. Patikrinama migracijų istorijos lentelė `schema_migrations`.
-3. Nuskaitomi ir surikiuojami migracijų failai.
-4. Vykdomos tik anksčiau neįvykdytos migracijos.
-5. Sėkmingai įvykdytos migracijos registruojamos istorijos lentelėje.
-6. Įvykus klaidai, nepavykusios migracijos transakcija atšaukiama.
+| Failas                      | Paskirtis         |
+| --------------------------- | ----------------- |
+| 001_create_users.sql        | Vartotojų lentelė |
+| 002_create_appointments.sql | Vizitų lentelė    |
 
 ## Migracijų paleidimas
 
-Sukonfigūravus migracijų mechanizmą, BACK terminale vykdoma komanda:
+```bash
+pnpm migrate
+```
 
-`pnpm migrate`
+Įvykdytos migracijos registruojamos `schema_migrations`
+lentelėje. Migracijos vykdomos naudojant transakcijas.
 
-## Migracijų kūrimo taisyklės
+## Konfigūracija
 
-- Migracijos numeruojamos didėjančia tvarka: 001, 002, 003 ir t. t.
-- Failų pavadinimai rašomi anglų kalba.
-- SQL komentarai rašomi lietuvių kalba.
-- Įvykdytos migracijos nekeičiamos.
-- Duomenų bazės struktūros pakeitimams kuriamos naujos migracijos.
-- Migracijos saugomos GitHub repozitorijoje.
-- Slaptažodžiai migracijų failuose nesaugomi.
-
-## Dokumentacijos būsena
-
-Migracijų infrastruktūra projektuojama. Dokumentacija papildoma įgyvendinant ir patikrinant kiekvieną migraciją.
+- Duomenų bazė: `pets_medicare`
+- Portas: `5433`
+- Laiko juosta: `Europe/Vilnius`
+- Administravimas: pgAdmin Desktop
