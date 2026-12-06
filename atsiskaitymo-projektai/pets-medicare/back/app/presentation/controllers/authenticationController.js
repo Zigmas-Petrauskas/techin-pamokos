@@ -35,3 +35,8 @@ export function logout(req, res) {
 
   return res.success("Sėkmingai atsijungėte.");
 }
+
+// Prisijungusio vartotojo duomenų gavimas
+export function getCurrentUser(req, res) {
+  return res.success("Vartotojo duomenys sėkmingai gauti", req.user);
+}

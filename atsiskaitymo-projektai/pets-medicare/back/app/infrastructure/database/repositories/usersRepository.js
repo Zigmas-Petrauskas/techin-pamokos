@@ -34,7 +34,7 @@ export async function findUserById(id) {
       FROM
         users
       WHERE
-        email = $1
+        id = $1
     `,
     [id],
   );
