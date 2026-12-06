@@ -2,8 +2,10 @@
   "name": "pets-medicare-back",
   "version": "1.0.0",
   "description": "Pets Medicare sistemos backend dalis",
-  "main": "index.js",
+  "main": "server.js",
   "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
     "migrate": "node db/migrate.js",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
