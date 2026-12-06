@@ -1,0 +1,30 @@
+# Priklausomybės
+node_modules/
+
+# Kompiliuoti failai
+dist/
+build/
+
+# Git
+.git/
+
+# Aplinkos kintamieji
+.env
+.env.*
+
+# Priklausomybių užrakto failai
+package-lock.json
+pnpm-lock.yaml
+
+# Testavimo ataskaitos
+coverage/
+
+# Žurnalų failai
+*.log
+
+# Statiniai failai
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.ico
