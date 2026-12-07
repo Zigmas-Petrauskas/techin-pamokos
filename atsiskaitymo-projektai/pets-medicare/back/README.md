@@ -143,7 +143,7 @@ API adresas: `http://localhost:3000/api/v1`
 - `user` – registruotas pacientas.
 - `admin` – administratorius.
 
-Pacientas gali kurti, peržiūrėti, redaguoti,
+Klientas gali kurti, peržiūrėti, redaguoti,
 pašalinti ir įvertinti savo vizitus.
 
 Administratorius gali peržiūrėti, redaguoti,
