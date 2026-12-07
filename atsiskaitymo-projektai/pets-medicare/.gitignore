@@ -1,0 +1,42 @@
+# Priklausomybės
+node_modules/
+
+# Aplinkos kintamieji
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+
+# Kompiliuoti failai
+dist/
+dist-ssr/
+build/
+
+# Vite laikini failai
+.vite/
+
+# Žurnalų failai
+*.log
+*.log.*
+logs/
+
+# Testavimo ataskaitos
+coverage/
+
+# Operacinės sistemos failai
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Redaktorių laikini failai
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Laikini failai
+*.tmp
+*.temp

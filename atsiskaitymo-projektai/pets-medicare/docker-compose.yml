@@ -1,0 +1,48 @@
+name: pets-medicare
+
+services:
+  # PostgreSQL duomenų bazė
+  postgres:
+    image: postgres:16
+    container_name: pets-medicare-postgres
+    restart: unless-stopped
+
+    # Nustatome PostgreSQL serverio laiko juostą
+    command: ["postgres", "-c", "timezone=Europe/Vilnius"]
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+      # Nustatome konteinerio laiko juostą
+      TZ: Europe/Vilnius
+
+      # Nustatome numatytąją libpq klientų laiko juostą
+      PGTZ: Europe/Vilnius
+
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - pets_network
+
+# Nuolatinė duomenų saugykla
+volumes:
+  postgres_data:
+
+# Vidinis projekto tinklas
+networks:
+  pets_network:
+    driver: bridge
