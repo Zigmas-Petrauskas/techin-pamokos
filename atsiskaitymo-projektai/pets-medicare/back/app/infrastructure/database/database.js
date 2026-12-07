@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-import { Pool } from "pg";
+import { Pool, types } from "pg";
 import { fileURLToPath } from "node:url";
 
 // Aplinkos kintamųjų kelias
@@ -10,6 +10,9 @@ const envPath = fileURLToPath(
 
 // Užkraunamo aplinkos kintamieji
 dotenv.config({ path: envPath, quiet: true });
+
+// PostgreSQL DATE reikšmes grąžiname kaip tekstą, kad datos nebūtų konvertuojamos pagal laiko juostą
+types.setTypeParser(1082, (value) => value);
 
 // DB aplinkos kintamieji
 const requireVariables = [

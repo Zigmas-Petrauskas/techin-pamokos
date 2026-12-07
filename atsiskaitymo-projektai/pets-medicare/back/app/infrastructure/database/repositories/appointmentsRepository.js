@@ -1,8 +1,8 @@
 import { pool } from "../database.js";
 
 const sortColumns = {
-  petName: "per_name",
-  ownerName: "owber_name",
+  petName: "pet_name",
+  ownerName: "owner_name",
   visitDate: "visit_date",
 };
 

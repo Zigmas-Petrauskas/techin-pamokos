@@ -1,4 +1,5 @@
 import authenticationRoutes from "./authenticationRoutes.js";
+import appointmentsRoutes from "./appointmentsRoutes.js";
 
 export function configureRoutes(app) {
   // Pagrindinis serverio maršrutas
@@ -8,4 +9,7 @@ export function configureRoutes(app) {
 
   // Autentifikacijos API maršrutai
   app.use("/api/v1/auth", authenticationRoutes);
+
+  // Vizitų API maršrutai
+  app.use("/api/v1/appointments", appointmentsRoutes);
 }

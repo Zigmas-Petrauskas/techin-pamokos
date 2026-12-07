@@ -123,7 +123,7 @@ const appointmentRatingSchema = {
 };
 
 // Validacijos schemų kompiliavimas
-export const validateAppoitnmentBody = ajv.compile(appointmentBodySchema);
-export const validateAppoitnmentParams = ajv.compile(appointmentParamsSchema);
-export const validateAppoitnmentQuery = ajv.compile(appointmentQuerySchema);
-export const validateAppoitnmentRating = ajv.compile(appointmentRatingSchema);
+export const validateAppointmentBody = ajv.compile(appointmentBodySchema);
+export const validateAppointmentParams = ajv.compile(appointmentParamsSchema);
+export const validateAppointmentQuery = ajv.compile(appointmentQuerySchema);
+export const validateAppointmentRating = ajv.compile(appointmentRatingSchema);
