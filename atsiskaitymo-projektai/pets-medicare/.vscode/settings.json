@@ -8,6 +8,12 @@
   "js/ts.preferences.importModuleSpecifierEnding": "js",
   "js/ts.preferences.importModuleSpecifier": "relative",
   "js/ts.updateImportsOnFileMove.enabled": "always",
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "[tailwindcss]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
   "[sql]": {
     "editor.defaultFormatter": "ReneSaarsoo.sql-formatter-vsc"
   }

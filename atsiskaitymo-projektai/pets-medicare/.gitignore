@@ -6,6 +6,7 @@ node_modules/
 .env.*
 !.env.example
 !.env.*.example
+*.local
 
 # Kompiliuoti failai
 dist/
@@ -17,6 +18,7 @@ build/
 
 # Žurnalų failai
 *.log
+*.log.*
 logs/
 
 # Testavimo ataskaitos
@@ -26,6 +28,14 @@ coverage/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Redaktorių laikini failai
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
 # Laikini failai
 *.tmp
