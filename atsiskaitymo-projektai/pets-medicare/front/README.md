@@ -1,16 +1,145 @@
-# React + Vite
+# Pets Medicare – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Technologijos
 
-Currently, two official plugins are available:
+- React
+- JavaScript
+- Vite
+- Tailwind CSS 4
+- React Router DOM
+- Axios
+- React Hook Form
+- Zod
+- Hookform Resolvers
+- Lucide React
+- npm
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Kodo kokybė
 
-## React Compiler
+- ESLint
+- Prettier
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Katalogų struktūra
 
-## Expanding the ESLint configuration
+```text
+front/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── appointments/
+│   │   ├── auth/
+│   │   └── ui/
+│   ├── context/
+│   ├── hooks/
+│   ├── layouts/
+│   ├── pages/
+│   ├── routes/
+│   ├── schemas/
+│   ├── services/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── vite.config.js
+├── eslint.config.js
+├── package.json
+└── README.md
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Aplinkos konfigūracija
+
+Pagal `.env.development.example` sukuriamas
+`.env.development` failas.
+
+```dotenv
+VITE_API_URL=http://localhost:3000/api/v1
+```
+
+## Projekto paleidimas
+
+Komandos vykdomos `front` kataloge.
+
+### Priklausomybių diegimas
+
+```bash
+npm install
+```
+
+### Kūrimo serverio paleidimas
+
+```bash
+npm run dev
+```
+
+Frontend adresas: `http://localhost:5173`
+
+Backend API adresas: `http://localhost:3000/api/v1`
+
+## Pagrindinis funkcionalumas
+
+### Autentifikacija
+
+- Vartotojų registracija.
+- Prisijungimas ir atsijungimas.
+- Prisijungimo būsenos atkūrimas.
+- Apsaugoti maršrutai.
+- Vartotojų rolių atskyrimas.
+- Formų validacija naudojant Zod.
+- JWT autentifikacija naudojant HttpOnly slapuką.
+
+### Paciento funkcionalumas
+
+- Savo vizitų peržiūra.
+- Naujų vizitų registravimas.
+- Vizitų redagavimas ir pašalinimas.
+- Vizitų paieška ir rūšiavimas.
+- Vizito kokybės vertinimas nuo 1 iki 5 žvaigždučių.
+
+### Administratoriaus funkcionalumas
+
+- Visų pacientų vizitų peržiūra.
+- Vizitų paieška ir rūšiavimas.
+- Vizitų redagavimas.
+- Vizitų patvirtinimas.
+- Vizitų pašalinimas.
+
+## Puslapių maršrutai
+
+| Maršrutas     | Paskirtis       |
+| ------------- | --------------- |
+| /login        | Prisijungimas   |
+| /register     | Registracija    |
+| /appointments | Vizitų valdymas |
+
+## Vartotojo sąsaja
+
+- Mobile First dizainas.
+- Bendri CSS dizaino kintamieji.
+- Daugkartinio naudojimo UI komponentai.
+- Rezervuotos validacijos pranešimų vietos.
+- Automatinis sėkmės pranešimų paslėpimas.
+- Vizito ištrynimo patvirtinimo modalas.
+- Lietuviška vartotojo sąsaja.
+- Maksimalus pagrindinio turinio plotis – 1024 px.
+
+### Ekranų lūžio taškai
+
+| Breakpoint | Plotis  |
+| ---------- | ------- |
+| xs         | 375 px  |
+| md         | 768 px  |
+| lg         | 1024 px |
+| xl         | 1280 px |
+| 2xl        | 1440 px |
+| 3xl        | 1920 px |
+
+## Kodo tikrinimas ir formatavimas
+
+```bash
+npm run lint
+npm run lint:fix
+npm run format
+npm run format:check
+```

@@ -28,7 +28,7 @@ const AppointmentList = ({
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3 3xl:grid-cols-4">
+    <div className="grid gap-4 md:grid-cols-2">
       {appointments.map((appointment) => (
         <AppointmentCard
           key={appointment.id}

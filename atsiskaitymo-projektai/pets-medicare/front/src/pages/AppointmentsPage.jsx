@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PawPrint, LogOut, CalendarDays, Plus } from "lucide-react";
 import { useAuth } from "../hooks/useAuth.js";
 import { useAppointments } from "../hooks/useAppointments.js";
@@ -13,6 +13,7 @@ import AppointmentFilters from "../components/appointments/AppointmentFilters.js
 import AppointmentList from "../components/appointments/AppointmentList.jsx";
 import AppointmentForm from "../components/appointments/AppointmentForm.jsx";
 import ConfirmModal from "../components/ui/ConfirmModal.jsx";
+import { getVocativeName } from "../utils/nameUtils.js";
 
 // Pagrindinis vizitų valdymo puslapis
 const AppointmentsPage = () => {
@@ -39,6 +40,22 @@ const AppointmentsPage = () => {
   // Vizito formos būsena
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingAppointment, setEditingAppointment] = useState(null);
+
+  // Automatiškai paslepiame sėkmės pranešimą po 2 sekundžių
+  useEffect(() => {
+    if (!message || messageType !== "success") {
+      return;
+    }
+
+    const timeoutId = setTimeout(() => {
+      setMessage("");
+    }, 2000);
+
+    // Išvalome laikmatį pasikeitus pranešimui arba uždarius puslapį
+    return () => {
+      clearTimeout(timeoutId);
+    };
+  }, [message, messageType]);
 
   // Vartotojo atsijungimas
   const handleLogout = async () => {
@@ -169,16 +186,8 @@ const AppointmentsPage = () => {
       {/* Prisijungusio vartotojo informacija */}
       <section className="mt-4 rounded-lg bg-(--color-surface) p-4 shadow-(--shadow-card)">
         <h2 className="text-xl font-semibold">
-          Sveiki, {user.first_name} {user.last_name}!
+          Sveiki, {getVocativeName(user.first_name)}!
         </h2>
-
-        <p className="mt-2 text-(--color-text-muted)">
-          El. paštas: {user.email}
-        </p>
-
-        <p className="mt-2">
-          Rolė: {isAdmin ? "Administratorius" : "Pacientas"}
-        </p>
       </section>
 
       {/* Vizitų valdymas */}
