@@ -132,7 +132,7 @@ API adresas: `http://localhost:3000/api/v1`
 
 ## Autentifikacija ir autorizacija
 
-- Slaptažodžiai saugomi naudojant Argon2 maišą.
+- Slaptažodžiai saugomi naudojant Argon2.
 - Autentifikacijai naudojamas JWT.
 - JWT saugomas HttpOnly slapuke.
 - Užklausų duomenys validuojami naudojant AJV.
