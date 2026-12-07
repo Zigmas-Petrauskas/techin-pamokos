@@ -11,7 +11,7 @@ async function seedAdmin() {
 
     // Patikriname, ar pateikti visi būtini duomenys
     if (!firstName || !lasttName || !email || !password) {
-      throw new Error("Nenurodyti visi ad,im duomenys.");
+      throw new Error("Nenurodyti visi admin0 duomenys.");
     }
 
     // Patikriname, ar administratorius jau egzistuoja
